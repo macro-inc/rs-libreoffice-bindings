@@ -13,6 +13,7 @@ void destroy_office(LibreOfficeKit* pThis);
 char* get_error(LibreOfficeKit* pThis);
 void free_error(LibreOfficeKit* pThis, char* message);
 LibreOfficeKitDocument* document_load(LibreOfficeKit* pThis, const char* pURL);
+LibreOfficeKitDocument* document_load_with_options(LibreOfficeKit* pThis, const char* pURL, const char* pOptions);
 void destroy_document(LibreOfficeKitDocument* pThis);
 int document_save(LibreOfficeKitDocument* pThis, const char* pUrl, const char* pFormat, const char* pFilterOptions);
 

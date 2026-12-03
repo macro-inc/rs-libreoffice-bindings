@@ -22,6 +22,10 @@ LibreOfficeKitDocument* document_load(LibreOfficeKit* pThis, const char* pURL) {
     return pThis->pClass->documentLoad(pThis, pURL);
 }
 
+LibreOfficeKitDocument* document_load_with_options(LibreOfficeKit* pThis, const char* pURL, const char* pOptions) {
+    return pThis->pClass->documentLoadWithOptions(pThis, pURL, pOptions);
+}
+
 void destroy_document(LibreOfficeKitDocument* pThis) {
     pThis->pClass->destroy(pThis);
 }

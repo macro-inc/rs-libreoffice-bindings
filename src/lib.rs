@@ -62,6 +62,35 @@ impl Office {
 
         Ok(Document { handle })
     }
+
+    /// Loads a document with LibreOfficeKit load options, a comma-separated
+    /// list such as `Batch=true` or `Language=en-US`.
+    ///
+    /// `Batch=true` cancels every dialog LibreOffice would open while
+    /// loading, so a damaged file fails instead of waiting forever for an
+    /// answer to "repair this file?".
+    pub fn load_document_with_options<P: AsRef<Path>>(
+        &self,
+        path: P,
+        options: &str,
+    ) -> Result<Document, String> {
+        let _lock = self.mutex.lock().unwrap();
+
+        let c_path = CString::new(path.as_ref().to_string_lossy().as_bytes())
+            .map_err(|e| format!("Failed to create CString: {}", e))?;
+        let c_options = CString::new(options)
+            .map_err(|e| format!("Failed to create CString for options: {}", e))?;
+
+        let handle = unsafe {
+            document_load_with_options(self.handle, c_path.as_ptr(), c_options.as_ptr())
+        };
+
+        if handle.is_null() {
+            return Err(format!("Failed to load document: {}", self.get_error()));
+        }
+
+        Ok(Document { handle })
+    }
 }
 
 impl Drop for Office {
